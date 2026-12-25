@@ -230,13 +230,13 @@ describe('humanizeUnit edge cases', () => {
 
 describe('humanizeUnit typing', () => {
   it('exposes the expected runtime signature', () => {
-    expectTypeOf(humanizeUnit).parameter(0).toMatchTypeOf<number | null | undefined>();
+    expectTypeOf(humanizeUnit).parameter(0).toExtend<number | null | undefined>();
     expectTypeOf(humanizeUnit).returns.toEqualTypeOf<string>();
   });
 
   it('produces unit arrays with strongly typed contents', () => {
-    expectTypeOf(SI).toMatchTypeOf<UnitArray>();
-    expectTypeOf(SI).items.toMatchTypeOf<UnitArray[number]>();
+    expectTypeOf(SI).toExtend<UnitArray>();
+    expectTypeOf(SI).items.toExtend<UnitArray[number]>();
   });
 
   it('accepts fully typed configuration objects', () => {
@@ -251,7 +251,7 @@ describe('humanizeUnit typing', () => {
       emptyValue: 'n/a',
     };
 
-    expectTypeOf(options).toMatchTypeOf<HumanizeUnitOptions>();
+    expectTypeOf(options).toExtend<HumanizeUnitOptions>();
     expectTypeOf(humanizeUnit(10_000, options)).toEqualTypeOf<string>();
   });
 });
@@ -419,7 +419,7 @@ describe('helper wrappers', () => {
   });
 
   it('supports helper options typing', () => {
-    expectTypeOf(sampleOptions).toMatchTypeOf<Omit<HumanizeUnitOptions, 'units' | 'postfix'>>();
+    expectTypeOf(sampleOptions).toExtend<Omit<HumanizeUnitOptions, 'units' | 'postfix'>>();
     expect(humanizeBytes(1_500, sampleOptions)).toBe('1.5 kB');
   });
 });
