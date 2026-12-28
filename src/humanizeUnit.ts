@@ -67,11 +67,16 @@ const DEFAULT_OPTIONS: Required<HumanizeUnitOptions> = {
  * Chooses the best-fitting unit for a value from an ordered unit table.
  *
  * @throws {Error} When the unit table is empty.
+ * @throws {RangeError} When a unit scale is negative or non-finite.
  * @requires units.length > 0
- * @ensures result.value <= Math.abs(value) || result.unit === units[units.length - 1].unit
+ * @ensures Number.isFinite(result.value) && result.value >= 0
+ * @ensures result.value <= Math.abs(value) || (result.value === units[units.length - 1].value && result.unit === units[units.length - 1].unit)
  * @ensures !(Math.abs(value) >= units[0].value) || (result.unit === units[0].unit && result.value === units[0].value)
  */
 const selectUnit = (value: number, units: UnitArray) => {
+  if (units.some((unit) => !Number.isFinite(unit.value) || unit.value < 0)) {
+    throw new RangeError('Unit thresholds must be finite and non-negative.');
+  }
   const absoluteValue = Math.abs(value);
   const fallbackUnit = units[units.length - 1];
 
@@ -117,7 +122,6 @@ export const humanizeUnit = (value: number | null | undefined, options?: Humaniz
   }
 
   const targetUnit = selectUnit(value === 0 ? 1 : value, units);
-  /* c8 ignore next -- fallback to 1 if value is 0 or falsy */
   const divider = targetUnit.value || 1;
 
   const formatter = new Intl.NumberFormat(locale, {
