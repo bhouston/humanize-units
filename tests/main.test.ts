@@ -119,6 +119,14 @@ describe('humanizeUnit defaults', () => {
     expect(humanizeUnit(86_400, { units: Time })).toBe('1d');
   });
 
+  it.each([-1, Infinity, -Infinity, NaN])('rejects an invalid custom scale of %s', (value) => {
+    expect(() => humanizeUnit(50, { units: [{ value, unit: 'm' }] })).toThrow(RangeError);
+  });
+
+  it('uses a zero threshold as an unscaled fallback', () => {
+    expect(humanizeUnit(50, { units: [{ value: 0, unit: 'm' }] })).toBe('50m');
+  });
+
   it('accepts custom unit arrays', () => {
     const distanceUnits: UnitArray = [
       { value: 1_000, unit: 'km' },

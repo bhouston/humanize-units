@@ -93,7 +93,7 @@ Additional behaviour:
 
 ## Customize with your Own Units
 
-You can easily create your own unit tables. The design separates magnitude prefixes from quantity abbreviations:
+Custom thresholds must be finite and non-negative. A zero threshold leaves the value unscaled. The design separates magnitude prefixes from quantity abbreviations:
 
 ```ts
 // Option 1: Use SI/Binary prefixes with a postfix for the quantity
