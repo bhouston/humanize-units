@@ -2,6 +2,7 @@
   <a href="https://npmjs.com/package/humanize-units"><img src="https://img.shields.io/npm/v/humanize-units.svg" alt="npm package"></a>
   <a href="https://www.npmtrends.com/humanize-units"><img src="https://img.shields.io/npm/dw/humanize-units.svg" alt="npm downloads"></a>
   <a href="https://codecov.io/gh/bhouston/humanize-units"><img src="https://codecov.io/gh/bhouston/humanize-units/branch/main/graph/badge.svg" alt="coverage"></a>
+  <a href="https://github.com/bhouston/humanize-units/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/humanize-units/rattlescript-badges/verified.svg" alt="RattleScript verified coverage"></a>
   <a href="https://discord.gg/fwupDN493R"><img src="https://img.shields.io/badge/chat-discord-blue?style=flat&logo=discord" alt="discord chat"></a>
 </p>
 <br/>
