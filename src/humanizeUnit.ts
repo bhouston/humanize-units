@@ -67,6 +67,9 @@ const DEFAULT_OPTIONS: Required<HumanizeUnitOptions> = {
  * Chooses the best-fitting unit for a value from an ordered unit table.
  *
  * @throws {Error} When the unit table is empty.
+ * @requires units.length > 0
+ * @ensures result.value <= Math.abs(value) || result.unit === units[units.length - 1].unit
+ * @ensures !(Math.abs(value) >= units[0].value) || (result.unit === units[0].unit && result.value === units[0].value)
  */
 const selectUnit = (value: number, units: UnitArray) => {
   const absoluteValue = Math.abs(value);
