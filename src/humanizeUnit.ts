@@ -72,6 +72,9 @@ const DEFAULT_OPTIONS: Required<HumanizeUnitOptions> = {
  * @ensures Number.isFinite(result.value) && result.value >= 0
  * @ensures result.value <= Math.abs(value) || (result.value === units[units.length - 1].value && result.unit === units[units.length - 1].unit)
  * @ensures !(Math.abs(value) >= units[0].value) || (result.unit === units[0].unit && result.value === units[0].value)
+ * @ensures units.every(unit => Number.isFinite(unit.value) && unit.value >= 0)
+ * @ensures result.value === (units.find(unit => Math.abs(value) >= unit.value)?.value ?? units[units.length - 1].value)
+ * @ensures result.unit === (units.find(unit => Math.abs(value) >= unit.value)?.unit ?? units[units.length - 1].unit)
  */
 const selectUnit = (value: number, units: UnitArray) => {
   if (units.some((unit) => !Number.isFinite(unit.value) || unit.value < 0)) {
@@ -86,6 +89,14 @@ const selectUnit = (value: number, units: UnitArray) => {
 
   return units.find((unit) => absoluteValue >= unit.value) ?? fallbackUnit;
 };
+
+/**
+ * A zero threshold means that the fallback unit leaves the value unscaled.
+ * @requires Number.isFinite(scale) && scale >= 0
+ * @ensures scale !== 0 || Object.is(result, value)
+ * @ensures scale === 0 || Object.is(result, value / scale)
+ */
+const scaleValue = (value: number, scale: number) => value / (scale || 1);
 
 /**
  * Formats a numeric value (or nullable input) into a human-readable string
@@ -122,7 +133,7 @@ export const humanizeUnit = (value: number | null | undefined, options?: Humaniz
   }
 
   const targetUnit = selectUnit(value === 0 ? 1 : value, units);
-  const divider = targetUnit.value || 1;
+  const scaledValue = scaleValue(value, targetUnit.value);
 
   const formatter = new Intl.NumberFormat(locale, {
     maximumSignificantDigits: significantDigits,
@@ -130,7 +141,7 @@ export const humanizeUnit = (value: number | null | undefined, options?: Humaniz
     useGrouping: useGrouping,
   });
 
-  const formattedNumber = formatter.format(value / divider);
+  const formattedNumber = formatter.format(scaledValue);
   const separator = targetUnit.unit || postfix ? unitSeparator : '';
 
   return `${formattedNumber}${separator}${targetUnit.unit}${postfix}`;
