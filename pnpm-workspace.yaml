@@ -1,8 +1,8 @@
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@rattlescript/cli@0.0.16'
-  - '@rattlescript/core@0.0.16'
+  - 'verifyscript@0.0.19'
+  - '@verifyscript/core@0.0.19'
 overrides:
   handlebars: ^4.7.10
   source-map-js: ^1.2.2
