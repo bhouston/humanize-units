@@ -118,6 +118,8 @@ humanizeUnit(1_500, { units: distanceUnits, significantDigits: 4 }); // "1.5km"
 
 Three unit tables are exported: `SI` (k, M, G, ...), `Binary` (Ki, Mi, Gi, ...), and `Time` (s, m, h, d, ...). Every helper below is `humanizeUnit` preconfigured with a prefix table and a postfix, and accepts the same options except `units` and `postfix`.
 
+Area and volume use squared and cubed SI scale factors. One square kilometre is 1,000,000 square metres. One cubic kilometre is 1,000,000,000 cubic metres. Volume flow and molar volume use the same cubic scale.
+
 Mass flow and density inputs use kilograms. Their SI thresholds are divided by 1,000 so the prefix attaches to grams. For example, `humanizeMassFlowRate(0.001)` returns `1g/s` and `humanizeDensity(1000)` returns `1Mg/m^3`.
 
 | Helper                            | Prefix table | Postfix   |
@@ -141,7 +143,7 @@ Mass flow and density inputs use kilograms. Their SI thresholds are divided by 1
 | `humanizeMomentum`                | `SI`         | `N*s`     |
 | `humanizePower`                   | `SI`         | `W`       |
 | `humanizeVelocity`                | `SI`         | `m/s`     |
-| `humanizeVolume`                  | `SI`         | `m^3`     |
+| `humanizeVolume`                  | `SI`³        | `m^3`     |
 | `humanizeLiquidVolume`            | `SI`         | `L`       |
 | `humanizeTemperature`             | `SI`         | `°C`      |
 | `humanizeTemperatureKelvin`       | `SI`         | `°K`      |
@@ -157,13 +159,13 @@ Mass flow and density inputs use kilograms. Their SI thresholds are divided by 1
 | `humanizeFrequency`               | `SI`         | `Hz`      |
 | `humanizeAngle`                   | `SI`         | `°`       |
 | `humanizeLength`                  | `SI`         | `m`       |
-| `humanizeArea`                    | `SI`         | `m^2`     |
-| `humanizeVolumeFlowRate`          | `SI`         | `m^3/s`   |
+| `humanizeArea`                    | `SI`²        | `m^2`     |
+| `humanizeVolumeFlowRate`          | `SI`³        | `m^3/s`   |
 | `humanizeMassFlowRate`            | `SI` ÷ 1,000 | `g/s`     |
 | `humanizeDensity`                 | `SI` ÷ 1,000 | `g/m^3`   |
 | `humanizeConcentration`           | `SI`         | `mol/m^3` |
 | `humanizeMolarMass`               | `SI`         | `g/mol`   |
-| `humanizeMolarVolume`             | `SI`         | `m^3/mol` |
+| `humanizeMolarVolume`             | `SI`³        | `m^3/mol` |
 | `humanizeMolarDensity`            | `SI`         | `mol/m^3` |
 | `humanizeMolarConcentration`      | `SI`         | `mol/m^3` |
 | `humanizeMagneticFlux`            | `SI`         | `Wb`      |
