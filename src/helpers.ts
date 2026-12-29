@@ -62,8 +62,16 @@ export const humanizeMomentum = createHelper(SI, 'N*s');
 export const humanizePower = createHelper(SI, 'W');
 /** Formats velocity (meter per second). */
 export const humanizeVelocity = createHelper(SI, 'm/s');
+
+// Scale the decimal exponent so a rounded product such as (1e-9) ** 3
+// cannot put the threshold just above the input 1e-27.
+const metricPowers = (power: 2 | 3): UnitArray =>
+  SI.map(({ unit, value }) => ({ unit, value: 10 ** (Math.round(Math.log10(value)) * power) }));
+const squareMetres = metricPowers(2);
+const cubicMetres = metricPowers(3);
+
 /** Formats volume (cubic meter). */
-export const humanizeVolume = createHelper(SI, 'm^3');
+export const humanizeVolume = createHelper(cubicMetres, 'm^3');
 /** Formats liquid volume (liter). */
 export const humanizeLiquidVolume = createHelper(SI, 'L');
 /** Formats temperature in Celsius. */
@@ -95,9 +103,9 @@ export const humanizeAngle = createHelper(SI, '°');
 /** Formats length (meter). */
 export const humanizeLength = createHelper(SI, 'm');
 /** Formats area (square meter). */
-export const humanizeArea = createHelper(SI, 'm^2');
+export const humanizeArea = createHelper(squareMetres, 'm^2');
 /** Formats volumetric flow rates (cubic meter per second). */
-export const humanizeVolumeFlowRate = createHelper(SI, 'm^3/s');
+export const humanizeVolumeFlowRate = createHelper(cubicMetres, 'm^3/s');
 
 // Express the gram thresholds in kilograms so the input stays in its original unit.
 const gramUnitsInKilograms: UnitArray = SI.map(({ unit, value }) => ({ unit, value: value / 1000 }));
@@ -111,7 +119,7 @@ export const humanizeConcentration = createHelper(SI, 'mol/m^3');
 /** Formats molar mass (gram per mole). */
 export const humanizeMolarMass = createHelper(SI, 'g/mol');
 /** Formats molar volume (cubic meter per mole). */
-export const humanizeMolarVolume = createHelper(SI, 'm^3/mol');
+export const humanizeMolarVolume = createHelper(cubicMetres, 'm^3/mol');
 /** Formats molar density (mole per cubic meter). */
 export const humanizeMolarDensity = createHelper(SI, 'mol/m^3');
 /** Formats molar concentration (alias of {@link humanizeConcentration}). */

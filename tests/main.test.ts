@@ -305,7 +305,6 @@ describe('helper wrappers', () => {
     { name: 'humanizeMomentum', helper: humanizeMomentum, options: { units: SI, postfix: 'N*s' }, value: 12 },
     { name: 'humanizePower', helper: humanizePower, options: { units: SI, postfix: 'W' }, value: 50_000 },
     { name: 'humanizeVelocity', helper: humanizeVelocity, options: { units: SI, postfix: 'm/s' }, value: 12_500 },
-    { name: 'humanizeVolume', helper: humanizeVolume, options: { units: SI, postfix: 'm^3' }, value: 0.0034 },
     { name: 'humanizeLiquidVolume', helper: humanizeLiquidVolume, options: { units: SI, postfix: 'L' }, value: 2.5 },
     { name: 'humanizeTemperature', helper: humanizeTemperature, options: { units: SI, postfix: '°C' }, value: 0.0012 },
     {
@@ -331,13 +330,6 @@ describe('helper wrappers', () => {
     { name: 'humanizeFrequency', helper: humanizeFrequency, options: { units: SI, postfix: 'Hz' }, value: 1_000_000 },
     { name: 'humanizeAngle', helper: humanizeAngle, options: { units: SI, postfix: '°' }, value: 0.003 },
     { name: 'humanizeLength', helper: humanizeLength, options: { units: SI, postfix: 'm' }, value: 1_500 },
-    { name: 'humanizeArea', helper: humanizeArea, options: { units: SI, postfix: 'm^2' }, value: 12 },
-    {
-      name: 'humanizeVolumeFlowRate',
-      helper: humanizeVolumeFlowRate,
-      options: { units: SI, postfix: 'm^3/s' },
-      value: 0.0025,
-    },
     {
       name: 'humanizeConcentration',
       helper: humanizeConcentration,
@@ -345,12 +337,6 @@ describe('helper wrappers', () => {
       value: 1.2,
     },
     { name: 'humanizeMolarMass', helper: humanizeMolarMass, options: { units: SI, postfix: 'g/mol' }, value: 0.012 },
-    {
-      name: 'humanizeMolarVolume',
-      helper: humanizeMolarVolume,
-      options: { units: SI, postfix: 'm^3/mol' },
-      value: 0.00045,
-    },
     {
       name: 'humanizeMolarDensity',
       helper: humanizeMolarDensity,
@@ -452,5 +438,32 @@ describe('kilogram-based helpers', () => {
     expect(format(-7800, { locale: 'en-US' })).toBe(`-7.8M${unit}`);
     expect(format(null, { emptyValue: 'n/a' })).toBe('n/a');
     expect(format(undefined)).toBe('');
+  });
+});
+
+describe('square and cubic metre helpers', () => {
+  it('scales square metres by the square of each length prefix', () => {
+    expect(humanizeArea(0)).toBe('0m^2');
+    expect(humanizeArea(1e-6)).toBe('1mm^2');
+    expect(humanizeArea(1000)).toBe('1000m^2');
+    expect(humanizeArea(999_999, { significantDigits: 6 })).toBe('999999m^2');
+    expect(humanizeArea(1e6)).toBe('1km^2');
+    expect(humanizeArea(-1.25e6, { unitSeparator: ' ' })).toBe('-1.25 km^2');
+    expect(humanizeArea(null)).toBe('');
+  });
+
+  it.each([
+    [humanizeVolume, 'm^3'],
+    [humanizeVolumeFlowRate, 'm^3/s'],
+    [humanizeMolarVolume, 'm^3/mol'],
+  ] as const)('scales cubic metres by the cube of each length prefix', (format, unit) => {
+    expect(format(0)).toBe(`0${unit}`);
+    expect(format(1e-27)).toBe(`1n${unit}`);
+    expect(format(1e-9)).toBe(`1m${unit}`);
+    expect(format(1000)).toBe(`1000${unit}`);
+    expect(format(999_999_999, { significantDigits: 9 })).toBe(`999999999${unit}`);
+    expect(format(1e9)).toBe(`1k${unit}`);
+    expect(format(-1.25e9, { unitSeparator: ' ' })).toBe(`-1.25 k${unit}`);
+    expect(format(undefined, { emptyValue: 'missing' })).toBe('missing');
   });
 });
