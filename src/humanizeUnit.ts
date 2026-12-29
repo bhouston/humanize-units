@@ -95,6 +95,8 @@ const selectUnit = (value: number, units: UnitArray) => {
  * @requires Number.isFinite(scale) && scale >= 0
  * @ensures scale !== 0 || Object.is(result, value)
  * @ensures scale === 0 || Object.is(result, value / scale)
+ * @ensures scale !== 1 || Object.is(result, value)
+ * @ensures !Number.isNaN(value) || Number.isNaN(result)
  */
 const scaleValue = (value: number, scale: number) => value / (scale || 1);
 
