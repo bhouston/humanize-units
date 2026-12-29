@@ -339,13 +339,6 @@ describe('helper wrappers', () => {
       value: 0.0025,
     },
     {
-      name: 'humanizeMassFlowRate',
-      helper: humanizeMassFlowRate,
-      options: { units: SI, postfix: 'kg/s' },
-      value: 0.0025,
-    },
-    { name: 'humanizeDensity', helper: humanizeDensity, options: { units: SI, postfix: 'kg/m^3' }, value: 7_800 },
-    {
       name: 'humanizeConcentration',
       helper: humanizeConcentration,
       options: { units: SI, postfix: 'mol/m^3' },
@@ -441,6 +434,23 @@ describe('photometric helpers', () => {
     expect(format(12500, { unitSeparator: ' ' })).toBe(`12.5 k${unit}`);
     expect(format(0, { unitSeparator: ' ' })).toBe(`0 ${unit}`);
     expect(format(null, { emptyValue: 'Not available' })).toBe('Not available');
+    expect(format(undefined)).toBe('');
+  });
+});
+
+describe('kilogram-based helpers', () => {
+  it.each([
+    [humanizeMassFlowRate, 'g/s'],
+    [humanizeDensity, 'g/m^3'],
+  ] as const)('applies one prefix to grams when given kilograms', (format, unit) => {
+    expect(format(0)).toBe(`0k${unit}`);
+    expect(format(0.000001)).toBe(`1m${unit}`);
+    expect(format(0.001)).toBe(`1${unit}`);
+    expect(format(0.0025, { locale: 'en-US', unitSeparator: ' ' })).toBe(`2.5 ${unit}`);
+    expect(format(1)).toBe(`1k${unit}`);
+    expect(format(1000)).toBe(`1M${unit}`);
+    expect(format(-7800, { locale: 'en-US' })).toBe(`-7.8M${unit}`);
+    expect(format(null, { emptyValue: 'n/a' })).toBe('n/a');
     expect(format(undefined)).toBe('');
   });
 });

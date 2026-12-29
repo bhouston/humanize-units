@@ -98,10 +98,14 @@ export const humanizeLength = createHelper(SI, 'm');
 export const humanizeArea = createHelper(SI, 'm^2');
 /** Formats volumetric flow rates (cubic meter per second). */
 export const humanizeVolumeFlowRate = createHelper(SI, 'm^3/s');
+
+// Express the gram thresholds in kilograms so the input stays in its original unit.
+const gramUnitsInKilograms: UnitArray = SI.map(({ unit, value }) => ({ unit, value: value / 1000 }));
+
 /** Formats mass flow rates (kilogram per second). */
-export const humanizeMassFlowRate = createHelper(SI, 'kg/s');
+export const humanizeMassFlowRate = createHelper(gramUnitsInKilograms, 'g/s');
 /** Formats density (kilogram per cubic meter). */
-export const humanizeDensity = createHelper(SI, 'kg/m^3');
+export const humanizeDensity = createHelper(gramUnitsInKilograms, 'g/m^3');
 /** Formats concentration (mole per cubic meter). */
 export const humanizeConcentration = createHelper(SI, 'mol/m^3');
 /** Formats molar mass (gram per mole). */
