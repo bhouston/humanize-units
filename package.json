@@ -36,7 +36,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "verify": "rts check",
+    "verify": "vsc",
     "prepare": "husky",
     "build": "pnpm clean && tsc",
     "tsc": "tsc",
@@ -54,7 +54,6 @@
     "@anolilab/semantic-release-pnpm": "^8.1.36",
     "@commitlint/cli": "^21.2.2",
     "@commitlint/config-conventional": "^21.2.2",
-    "@rattlescript/cli": "0.0.16",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/github": "^12.0.10",
     "@semantic-release/release-notes-generator": "^14.1.1",
@@ -71,6 +70,7 @@
     "semantic-release": "^25.0.9",
     "size-limit": "^14.0.0",
     "typescript": "7.1.2",
+    "verifyscript": "0.0.19",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
